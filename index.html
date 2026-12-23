@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#090d0b">
+<meta name="description" content="Athlete Pro — برنامه شخصی تمرین، فوتبال، خوراک و پیشرفت">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<title>Athlete Pro</title>
+<style>
+:root{--bg:#090d0b;--surface:#111915;--surface2:#17221b;--line:#29392e;--text:#eff7f0;--muted:#a3b4a6;--green:#42d486;--green2:#1d9c5d;--warn:#f0bd69;--danger:#ff7777}
+*{box-sizing:border-box}html{background:var(--bg)}body{margin:0;background:radial-gradient(ellipse at 80% -15%,#1b3a28 0,transparent 42%),var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;line-height:1.75;min-height:100vh}
+button,input,textarea,select{font:inherit}button{cursor:pointer}
+.app{max-width:760px;margin:auto;padding:0 14px 96px}
+header{padding:22px 4px 14px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{display:flex;align-items:center;gap:11px}.mark{width:44px;height:44px;border-radius:13px;background:linear-gradient(145deg,#65f0a3,#16834b);display:grid;place-items:center;color:#06150c;font-weight:900;font-size:17px;box-shadow:0 7px 25px #20bd6840}
+h1{font-size:20px;margin:0;letter-spacing:.3px}.sub{font-size:11px;color:var(--muted);margin-top:1px}
+.date{font-size:11px;color:#c5d7c8;border:1px solid var(--line);border-radius:20px;padding:5px 9px}
+nav{position:sticky;top:0;z-index:5;display:flex;gap:6px;overflow-x:auto;padding:9px 0;background:#090d0bed;backdrop-filter:blur(12px);scrollbar-width:none}
+nav button{flex:none;border:1px solid var(--line);background:#101812;color:var(--muted);padding:8px 13px;border-radius:10px;font-size:12px}
+nav button.active{background:#17442b;border-color:#2da966;color:#eafff0}
+.page{display:none}.page.active{display:block}
+.card{background:linear-gradient(145deg,#141e17,#101712);border:1px solid var(--line);border-radius:16px;padding:15px;margin:10px 0;box-shadow:0 8px 25px #0002}
+.hero{background:linear-gradient(115deg,#183d28,#112419);border-color:#28633d;padding:18px}
+h2{font-size:17px;margin:0 0 9px}h3{font-size:14px;margin:8px 0;color:#d9f4e1}
+p{margin:5px 0}.muted{color:var(--muted);font-size:12px}.small{font-size:11px;color:var(--muted)}
+.row{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.between{justify-content:space-between}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.stat{background:#0d1510;border:1px solid #26382c;border-radius:13px;padding:12px}.stat b{display:block;font-size:21px;color:var(--green);font-weight:700}
+.pill{font-size:10px;border:1px solid #35553d;color:#b9edc9;border-radius:30px;padding:3px 8px}
+.btn{border:1px solid var(--line);border-radius:10px;background:#1a281e;color:var(--text);padding:9px 12px;font-size:12px}
+.btn.primary{background:#197746;border-color:#2caf69;color:white}.btn.ghost{background:transparent}.btn.danger{border-color:#743b3b;color:#ffb5b5}
+.field{margin:9px 0}.field label{display:block;font-size:11px;color:var(--muted);margin-bottom:4px}
+input,textarea,select{width:100%;border:1px solid #33473a;border-radius:10px;background:#0b120d;color:var(--text);padding:10px;font-size:13px;outline:none}
+textarea{min-height:70px;resize:vertical}
+.item{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid #26352a}.item:last-child{border-bottom:0}
+.item input[type=checkbox]{width:19px;height:19px;accent-color:var(--green);margin-top:4px;flex:none}
+.itembody{flex:1}.itembody strong{display:block;font-size:13px}.itembody small{display:block;font-size:11px;color:var(--muted)}
+.bar{height:8px;border-radius:20px;background:#26352a;overflow:hidden}.bar span{display:block;height:100%;background:linear-gradient(90deg,#1d9c5d,#62e69b);width:0}
+.notice{border-right:3px solid var(--green);background:#14271b;color:#ccebd5;padding:10px 12px;border-radius:9px;font-size:11px;margin:10px 0}
+.notice.warn{border-color:var(--warn);background:#302719;color:#f5ddb1}
+.days{display:flex;gap:6px;overflow:auto;padding:3px 0 9px}.days button{min-width:64px}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#0a100dee;border-top:1px solid var(--line);padding:9px max(14px,env(safe-area-inset-right)) calc(9px + env(safe-area-inset-bottom));display:flex;justify-content:center;z-index:6}
+.bottom span{max-width:730px;width:100%;font-size:10px;color:var(--muted);text-align:center}
+.empty{padding:15px;color:var(--muted);font-size:12px;text-align:center}
+hr{border:0;border-top:1px solid var(--line);margin:13px 0}
+@media(min-width:650px){.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+ <div class="brand"><div class="mark">AP</div><div><h1>ATHLETE PRO</h1><div class="sub">سامانه شخصی تمرین و آمادگی فوتبال</div></div></div>
+ <div class="date" id="todayDate">—</div>
+</header>
+<nav id="tabs">
+ <button class="active" data-page="dashboard">خانه</button>
+ <button data-page="training">تمرین</button>
+ <button data-page="nutrition">تغذیه</button>
+ <button data-page="schedule">زمان‌بندی</button>
+ <button data-page="records">سوابق و پیشرفت</button>
+ <button data-page="settings">تنظیمات</button>
+</nav>
+
+<section id="dashboard" class="page active">
+ <div class="card hero">
+  <div class="row between"><div><div class="small">برنامه امروز</div><h2 id="todayTitle">—</h2><div class="muted" id="todayDesc"></div></div><span class="pill">PERSONAL PLAN</span></div>
+  <div style="margin-top:15px" class="grid">
+   <div class="stat"><span class="small">کارهای تمرینی انجام‌شده</span><b id="todayDone">۰/۰</b></div>
+   <div class="stat"><span class="small">آب ثبت‌شده امروز</span><b id="waterStat">۰ لیوان</b></div>
+  </div>
+  <div class="bar" style="margin-top:13px"><span id="todayBar"></span></div>
+ </div>
+ <div class="card"><div class="row between"><h2>کارهای امروز</h2><button class="btn ghost" onclick="showPage('training')">جزئیات تمرین ←</button></div><div id="todayChecklist"></div></div>
+ <div class="grid">
+  <div class="card"><div class="small">خواب دیشب</div><h2 id="sleepStat">ثبت نشده</h2><button class="btn" onclick="showPage('schedule')">ثبت خواب</button></div>
+  <div class="card"><div class="small">وضعیت امروز</div><h2 id="energyStat">ثبت نشده</h2><button class="btn" onclick="showPage('records')">ثبت وضعیت</button></div>
+ </div>
+ <div class="notice">این برنامه برای رشد سالم و آمادگی ورزشی طراحی شده است. تمرین با درد، خستگی غیرعادی یا به قیمت حذف خواب و غذا انجام نمی‌شود.</div>
+</section>
+
+<section id="training" class="page">
+ <div class="card"><h2>برنامه هفتگی تمرین</h2><p class="muted">برنامه پایه با روزهای فوتبال تو هماهنگ شده است. روزهای فوتبال و تمرین سبک جمعه را تغییر نداده‌ایم.</p><div class="days" id="dayPicker"></div><div class="row between"><div><h2 id="selectedDayTitle">شنبه</h2><div class="muted" id="selectedDayType"></div></div><span class="pill" id="sessionDuration"></span></div><hr><div id="exerciseItems"></div></div>
+ <div class="card"><h2>راهنمای ایمنی</h2><ul class="muted"><li>پیش از تمرین قدرتی ۷ تا ۱۰ دقیقه گرم‌کردن پویا.</li><li>بین ست‌ها حدود ۶۰ تا ۱۲۰ ثانیه استراحت.</li><li>حرکت کنترل‌شده؛ همیشه چند تکرار توان باقی بماند.</li><li>کش را به دستگیره در یا تکیه‌گاه ناپایدار وصل نکن؛ از کش آسیب‌دیده استفاده نکن.</li><li>اگر درد کف پا، زانو، کمر یا هر درد غیرعادی داشتی، حرکت را متوقف کن و با بزرگسال/مربی مشورت کن.</li></ul></div>
+</section>
+
+<section id="nutrition" class="page">
+ <div class="card"><h2>ثبت خوراک روزانه</h2><p class="muted">هدف، ثبت وعده‌ها و تأمین انرژی کافی برای رشد و فوتبال است؛ نه محدودیت غذایی یا شمارش وسواس‌گونه.</p>
+  <div class="field"><label>صبحانه</label><textarea data-meal="breakfast" placeholder="چه خوردی؟"></textarea></div>
+  <div class="field"><label>میان‌وعده صبح</label><textarea data-meal="snack1" placeholder="چه خوردی؟"></textarea></div>
+  <div class="field"><label>ناهار</label><textarea data-meal="lunch" placeholder="چه خوردی؟"></textarea></div>
+  <div class="field"><label>پیش یا پس از فوتبال</label><textarea data-meal="sport" placeholder="مثلاً میوه، نان و پنیر، ماست..."></textarea></div>
+  <div class="field"><label>شام</label><textarea data-meal="dinner" placeholder="چه خوردی؟"></textarea></div>
+  <div class="field"><label>میان‌وعده دیگر</label><textarea data-meal="snack2" placeholder="در صورت گرسنگی"></textarea></div>
+  <button class="btn primary" id="saveMeals">ذخیره خوراک امروز</button>
+ </div>
+ <div class="card"><div class="row between"><h2>آب نوشیده‌شده</h2><span class="pill" id="waterToday">۰ لیوان</span></div><p class="muted">یک لیوان را هر بار که نوشیدی ثبت کن. نیاز آب با گرما، تعریق و فعالیت فرق می‌کند.</p><div class="row"><button class="btn primary" id="addWater">+ ثبت یک لیوان</button><button class="btn" id="minusWater">− اصلاح</button></div></div>
+ <div class="notice">وعده‌های کامل و متنوع، پروتئین، نان و برنج و سیب‌زمینی، میوه، سبزی و لبنیات به تأمین نیاز بدن کمک می‌کنند. برای کاهش وزن یا حذف وعده‌ها از این برنامه استفاده نکن.</div>
+</section>
+
+<section id="schedule" class="page">
+ <div class="card"><h2>زمان‌بندی هفتگی</h2><p class="muted">ساعت‌ها قابل ویرایش‌اند؛ با مدرسه، خانواده و زمان واقعی فوتبال هماهنگ کن.</p><div id="scheduleRows"></div><button class="btn primary" id="saveSchedule">ذخیره زمان‌بندی</button></div>
+ <div class="card"><h2>خواب و بازیابی</h2><div class="field"><label>مدت خواب دیشب (ساعت)</label><input id="sleepInput" type="number" min="0" max="16" step="0.5" placeholder="مثلاً ۹"></div><div class="field"><label>کیفیت خواب</label><select id="sleepQuality"><option value="خوب">خوب</option><option value="معمولی">معمولی</option><option value="ضعیف">ضعیف</option></select></div><button class="btn primary" id="saveSleep">ثبت خواب</button><div class="notice">برای نوجوانان معمولاً ۸ تا ۱۰ ساعت خواب شبانه توصیه می‌شود.</div></div>
+</section>
+
+<section id="records" class="page">
+ <div class="card"><h2>گزارش و پیشرفت</h2><div class="grid three"><div class="stat"><span class="small">مجموع تیک تمرین‌ها</span><b id="totalChecks">۰</b></div><div class="stat"><span class="small">روزهای ثبت‌شده</span><b id="loggedDays">۰</b></div><div class="stat"><span class="small">روزهای فوتبال</span><b>۳</b></div></div>
+  <div class="field"><label>انرژی امروز</label><select id="energyInput"><option value="خوب">خوب</option><option value="معمولی">معمولی</option><option value="کم">کم</option></select></div>
+  <div class="field"><label>خستگی یا درد؟ (در صورت وجود توضیح بده)</label><textarea id="conditionInput" placeholder="مثلاً خستگی معمول پا، درد کف پا و..."></textarea></div>
+  <div class="field"><label>یادداشت پیشرفت این هفته</label><textarea id="weeklyNote" placeholder="مثلاً اجرای بهتر حرکت‌ها، تعادل بهتر، مهارت فوتبال..."></textarea></div>
+  <button class="btn primary" id="saveRecord">ذخیره گزارش</button>
+ </div>
+ <div class="card"><h2>سوابق تمرین</h2><div id="historyList" class="muted">هنوز سابقه‌ای ثبت نشده است.</div></div>
+ <div class="card"><h2>مدیریت اطلاعات</h2><p class="muted">اطلاعات در همین مرورگر و روی همین دستگاه ذخیره می‌شوند. برای جلوگیری از ازدست‌رفتن داده‌ها نسخه پشتیبان بگیر.</p><div class="row"><button class="btn primary" id="backup">خروجی پشتیبان</button><button class="btn" id="restore">بازیابی پشتیبان</button><input id="restoreFile" type="file" accept="application/json" hidden></div></div>
+</section>
+
+<section id="settings" class="page">
+ <div class="card"><h2>تنظیمات برنامه</h2><div class="field"><label>نام نمایشی (اختیاری)</label><input id="displayName" placeholder="نام دلخواه"></div><div class="field"><label>تجهیزات</label><textarea id="equipment">کش تخت و پهن ۲ متری؛ میل چوبی زورخانه‌ای ۱ تا ۱٫۵ کیلوگرمی؛ وزن بدن</textarea></div><div class="field"><label>یادداشت محدودیت‌ها</label><textarea id="limitations">صافی کف پا؛ استفاده از کفی؛ در حال حاضر بدون درد</textarea></div><button class="btn primary" id="saveSettings">ذخیره تنظیمات</button></div>
+ <div class="card"><h2>درباره Athlete Pro</h2><p class="muted">نسخه شخصی اولیه • ذخیره محلی • بدون نیاز به ساخت حساب</p><p class="small">برای حفظ حریم خصوصی، داده‌ها به سرور ارسال نمی‌شوند. پاک‌کردن داده‌های مرورگر یا حذف مرورگر ممکن است اطلاعات را پاک کند؛ نسخه پشتیبان را در جای امن نگه دار.</p><button class="btn danger" id="clearData">پاک‌کردن همه اطلاعات این برنامه</button></div>
+</section>
+</div>
+<div class="bottom"><span>Athlete Pro • ابزار ثبت و برنامه‌ریزی ورزشی؛ جایگزین مربی یا پزشک نیست.</span></div>
+<script src="app.js"></script>
+</body></html>
